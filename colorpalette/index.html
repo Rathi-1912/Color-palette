@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Palette Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; display: flex; flex-direction: column; align-items: center; }
+    h1 { margin: 20px; }
+    .palette { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .color { flex: 1; min-width: 100px; height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer; border-radius: 6px; }
+    button { margin: 20px; padding: 10px 20px; font-size: 16px; border: none; border-radius: 5px; background: #333; color: white; cursor: pointer; }
+    button:hover { background: #555; }
+  </style>
+</head>
+<body>
+  <h1>🎨 Color Palette Generator</h1>
+  <button id="generate">Generate Palette</button>
+  <div class="palette" id="palette"></div>
+
+  <script>
+    function randomColor() {
+      return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0').toUpperCase();
+    }
+
+    function generatePalette() {
+      const paletteContainer = document.getElementById('palette');
+      paletteContainer.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const color = randomColor();
+        const colorDiv = document.createElement('div');
+        colorDiv.className = 'color';
+        colorDiv.style.background = color;
+        colorDiv.textContent = color;
+        colorDiv.addEventListener('click', () => {
+          navigator.clipboard.writeText(color);
+          alert(`Copied ${color} to clipboard!`);
+        });
+        paletteContainer.appendChild(colorDiv);
+      }
+    }
+
+    document.getElementById('generate').addEventListener('click', generatePalette);
+    window.onload = generatePalette;
+  </script>
+</body>
+</html>
